@@ -1,0 +1,63 @@
+{% extends 'qb_chatbot/base.html' %}
+
+{% block title %}Connected Successfully - QuickBooks AI Chatbot{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-lg-6 mx-auto">
+            <div class="qb-card card text-center">
+                <div class="card-body p-5">
+                    <div class="mb-4">
+                        <i class="fas fa-check-circle text-success" style="font-size: 4rem;"></i>
+                    </div>
+                    
+                    <h2 class="card-title text-success mb-3">
+                        Successfully Connected!
+                    </h2>
+                    
+                    <p class="card-text text-muted mb-4">
+                        Your QuickBooks Online account has been connected successfully. 
+                        You can now start chatting with the AI assistant to get insights about your financial data.
+                    </p>
+                    
+                    <div class="d-grid gap-2 d-md-block">
+                        <a href="{% url 'qb_chatbot:chat' %}" class="btn btn-qb-primary btn-lg">
+                            <i class="fas fa-comments me-2"></i>
+                            Start Chatting
+                        </a>
+                        <a href="{% url 'qb_chatbot:home' %}" class="btn btn-outline-secondary btn-lg">
+                            <i class="fas fa-home me-2"></i>
+                            Go Home
+                        </a>
+                    </div>
+                    
+                    <hr class="my-4">
+                    
+                    <div class="text-start">
+                        <h6 class="text-muted mb-3">Try asking questions like:</h6>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <i class="fas fa-comment-dots text-primary me-2"></i>
+                                "What's my current bank account balance?"
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-comment-dots text-primary me-2"></i>
+                                "Show me recent transactions from last week"
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-comment-dots text-primary me-2"></i>
+                                "Who are my top customers?"
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-comment-dots text-primary me-2"></i>
+                                "What's my profit and loss for this month?"
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

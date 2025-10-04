@@ -1,0 +1,75 @@
+{% extends 'qb_chatbot/base.html' %}
+
+{% block title %}Sign In - QuickBooks AI Assistant{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-7">
+            <div class="qb-card fade-in-up">
+                <div class="card-body p-5">
+                    <div class="text-center mb-5">
+                        <div class="position-relative d-inline-block mb-3">
+                            <div class="position-absolute top-50 start-50 translate-middle" 
+                                 style="width: 60px; height: 60px; background: var(--gradient-accent); border-radius: 50%; filter: blur(15px); opacity: 0.7;"></div>
+                            <i class="fas fa-brain position-relative" 
+                               style="font-size: 2.5rem; color: var(--primary-green); z-index: 1;"></i>
+                        </div>
+                        <h2 style="color: var(--gray-900); font-weight: 700; margin-bottom: 0.5rem;">
+                            Welcome Back
+                        </h2>
+                        <p style="color: var(--gray-600); font-size: 1rem;">
+                            Sign in to access your AI financial assistant
+                        </p>
+                    </div>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="mb-4">
+                            <label for="{{ form.username.id_for_label }}" class="form-label" 
+                                   style="color: var(--gray-700); font-weight: 500;">Username</label>
+                            <input type="text" class="form-control" id="{{ form.username.id_for_label }}" 
+                                   name="{{ form.username.name }}" value="{{ form.username.value|default:'' }}" 
+                                   style="border: 2px solid var(--gray-200); border-radius: 12px; padding: 0.875rem 1rem; font-size: 1rem; transition: all 0.3s ease;"
+                                   onfocus="this.style.borderColor='var(--primary-green)'; this.style.boxShadow='0 0 0 3px rgba(16, 185, 129, 0.1)'"
+                                   onblur="this.style.borderColor='var(--gray-200)'; this.style.boxShadow='none'">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="{{ form.password.id_for_label }}" class="form-label" 
+                                   style="color: var(--gray-700); font-weight: 500;">Password</label>
+                            <input type="password" class="form-control" id="{{ form.password.id_for_label }}" 
+                                   name="{{ form.password.name }}"
+                                   style="border: 2px solid var(--gray-200); border-radius: 12px; padding: 0.875rem 1rem; font-size: 1rem; transition: all 0.3s ease;"
+                                   onfocus="this.style.borderColor='var(--primary-green)'; this.style.boxShadow='0 0 0 3px rgba(16, 185, 129, 0.1)'"
+                                   onblur="this.style.borderColor='var(--gray-200)'; this.style.boxShadow='none'">
+                        </div>
+                        
+                        <div class="d-grid mb-4">
+                            <button type="submit" class="btn btn-qb-primary btn-lg">
+                                <i class="fas fa-sign-in-alt me-2"></i>
+                                Sign In
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="text-center">
+                        <div style="background: var(--gray-100); height: 1px; margin: 2rem 0; position: relative;">
+                            <span style="background: var(--white); color: var(--gray-500); padding: 0 1rem; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 0.9rem;">
+                                or
+                            </span>
+                        </div>
+                        <p style="color: var(--gray-600); margin-bottom: 0;">
+                            New to QuickBooks AI? 
+                            <a href="{% url 'users:signup' %}" style="color: var(--primary-green); font-weight: 600; text-decoration: none;">
+                                Create your account
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

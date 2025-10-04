@@ -1,0 +1,240 @@
+{% extends 'qb_chatbot/base.html' %}
+
+{% block title %}Dashboard - QuickBooks AI Assistant{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <!-- Hero Section -->
+            <div class="text-center mb-5 fade-in-up">
+                <div class="position-relative d-inline-block mb-4">
+                    <div class="position-absolute top-50 start-50 translate-middle" 
+                         style="width: 120px; height: 120px; background: var(--gradient-accent); border-radius: 50%; filter: blur(20px); opacity: 0.6;"></div>
+                    <i class="fas fa-brain position-relative" 
+                       style="font-size: 4rem; color: var(--primary-green); z-index: 1;"></i>
+                </div>
+                <h1 class="display-3 fw-bold mb-4" style="color: var(--gray-900); line-height: 1.1;">
+                    Your Intelligent
+                    <span style="background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                        Financial Assistant
+                    </span>
+                </h1>
+                <p class="lead mb-5" style="color: var(--gray-600); max-width: 600px; margin: 0 auto; font-size: 1.25rem;">
+                    Transform your QuickBooks data into actionable insights with the power of artificial intelligence. 
+                    Ask questions, get instant answers, and make smarter financial decisions.
+                </p>
+            </div>
+
+            <!-- Connection Status Card -->
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-8">
+                    <div class="qb-card fade-in-up" style="animation-delay: 0.2s;">
+                        <div class="card-body p-5">
+                            {% if is_connected %}
+                                <div class="text-center mb-4">
+                                    <div class="position-relative d-inline-block mb-3">
+                                        <div class="position-absolute top-50 start-50 translate-middle" 
+                                             style="width: 80px; height: 80px; background: rgba(16, 185, 129, 0.1); border-radius: 50%; animation: pulse 2s infinite;"></div>
+                                        <i class="fas fa-check-circle position-relative" 
+                                           style="font-size: 3rem; color: var(--success-green); z-index: 1;"></i>
+                                    </div>
+                                    <h3 class="status-connected mb-2" style="font-size: 1.5rem;">Connected to QuickBooks</h3>
+                                    {% if company_name %}
+                                        <p class="mb-2" style="color: var(--gray-600); font-size: 1.1rem; font-weight: 500;">{{ company_name }}</p>
+                                    {% endif %}
+                                    {% if connection_date %}
+                                        <small style="color: var(--gray-500);">Connected on {{ connection_date|date:"F d, Y" }}</small>
+                                    {% endif %}
+                                </div>
+                                
+                                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                                    <a href="{% url 'qb_chatbot:chat' %}" class="btn btn-qb-primary btn-lg">
+                                        <i class="fas fa-comments me-2"></i>
+                                        Start AI Chat
+                                    </a>
+                                    <a href="{% url 'qb_chatbot:disconnect' %}" class="btn btn-qb-secondary btn-lg">
+                                        <i class="fas fa-unlink me-2"></i>
+                                        Disconnect
+                                    </a>
+                                </div>
+                            {% else %}
+                                <div class="text-center mb-4">
+                                    <div class="position-relative d-inline-block mb-3">
+                                        <i class="fas fa-plug-circle-exclamation" 
+                                           style="font-size: 3rem; color: var(--gray-400);"></i>
+                                    </div>
+                                    <h3 class="status-disconnected mb-2" style="font-size: 1.5rem;">QuickBooks Not Connected</h3>
+                                    <p style="color: var(--gray-600); font-size: 1.1rem; max-width: 400px; margin: 0 auto;">
+                                        Connect your QuickBooks Online account to unlock the full power of AI-driven financial insights
+                                    </p>
+                                </div>
+                                
+                                {% if user.is_authenticated %}
+                                    <div class="text-center">
+                                        <a href="{% url 'qb_chatbot:connect' %}" class="btn btn-qb-primary btn-lg">
+                                            <i class="fab fa-quickbooks me-2"></i>
+                                            Connect QuickBooks Online
+                                        </a>
+                                    </div>
+                                {% else %}
+                                    <div class="alert alert-info text-center">
+                                        <i class="fas fa-info-circle me-2"></i>
+                                        <strong>Get started in seconds!</strong><br>
+                                        <a href="{% url 'users:signup' %}" class="alert-link fw-bold">Create your account</a> or 
+                                        <a href="{% url 'users:login' %}" class="alert-link fw-bold">sign in</a> to connect QuickBooks
+                                    </div>
+                                {% endif %}
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="row g-4 mb-5">
+                <div class="col-lg-3 col-md-6">
+                    <div class="qb-card h-100 fade-in-up" style="animation-delay: 0.3s;">
+                        <div class="card-body text-center p-4">
+                            <div class="position-relative d-inline-block mb-3">
+                                <div class="position-absolute top-50 start-50 translate-middle" 
+                                     style="width: 60px; height: 60px; background: rgba(16, 185, 129, 0.1); border-radius: 50%;"></div>
+                                <i class="fas fa-chart-line position-relative" 
+                                   style="font-size: 2.5rem; color: var(--primary-green); z-index: 1;"></i>
+                            </div>
+                            <h5 class="card-title mb-3" style="color: var(--gray-800); font-weight: 600;">Account Balances</h5>
+                            <p class="card-text" style="color: var(--gray-600); font-size: 0.95rem; line-height: 1.6;">
+                                Get real-time account balances and financial summaries with simple, natural questions
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="qb-card h-100 fade-in-up" style="animation-delay: 0.4s;">
+                        <div class="card-body text-center p-4">
+                            <div class="position-relative d-inline-block mb-3">
+                                <div class="position-absolute top-50 start-50 translate-middle" 
+                                     style="width: 60px; height: 60px; background: rgba(16, 185, 129, 0.1); border-radius: 50%;"></div>
+                                <i class="fas fa-exchange-alt position-relative" 
+                                   style="font-size: 2.5rem; color: var(--primary-green); z-index: 1;"></i>
+                            </div>
+                            <h5 class="card-title mb-3" style="color: var(--gray-800); font-weight: 600;">Smart Transactions</h5>
+                            <p class="card-text" style="color: var(--gray-600); font-size: 0.95rem; line-height: 1.6;">
+                                Analyze transactions, payments, and invoices using conversational AI queries
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="qb-card h-100 fade-in-up" style="animation-delay: 0.5s;">
+                        <div class="card-body text-center p-4">
+                            <div class="position-relative d-inline-block mb-3">
+                                <div class="position-absolute top-50 start-50 translate-middle" 
+                                     style="width: 60px; height: 60px; background: rgba(16, 185, 129, 0.1); border-radius: 50%;"></div>
+                                <i class="fas fa-users position-relative" 
+                                   style="font-size: 2.5rem; color: var(--primary-green); z-index: 1;"></i>
+                            </div>
+                            <h5 class="card-title mb-3" style="color: var(--gray-800); font-weight: 600;">Customer Insights</h5>
+                            <p class="card-text" style="color: var(--gray-600); font-size: 0.95rem; line-height: 1.6;">
+                                Discover customer patterns, vendor relationships, and business connections
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="qb-card h-100 fade-in-up" style="animation-delay: 0.6s;">
+                        <div class="card-body text-center p-4">
+                            <div class="position-relative d-inline-block mb-3">
+                                <div class="position-absolute top-50 start-50 translate-middle" 
+                                     style="width: 60px; height: 60px; background: rgba(16, 185, 129, 0.1); border-radius: 50%;"></div>
+                                <i class="fas fa-file-invoice-dollar position-relative" 
+                                   style="font-size: 2.5rem; color: var(--primary-green); z-index: 1;"></i>
+                            </div>
+                            <h5 class="card-title mb-3" style="color: var(--gray-800); font-weight: 600;">Financial Reports</h5>
+                            <p class="card-text" style="color: var(--gray-600); font-size: 0.95rem; line-height: 1.6;">
+                                Generate insights from P&L statements, balance sheets, and cash flow data
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How it Works Section -->
+            <div class="qb-card fade-in-up" style="animation-delay: 0.7s;">
+                <div class="card-body p-5">
+                    <div class="text-center mb-5">
+                        <h3 style="color: var(--gray-800); font-weight: 700; font-size: 2rem;">
+                            How It Works
+                        </h3>
+                        <p style="color: var(--gray-600); font-size: 1.1rem; margin-top: 1rem;">
+                            Get started with your AI financial assistant in three simple steps
+                        </p>
+                    </div>
+                    
+                    <div class="row text-center g-4">
+                        <div class="col-md-4">
+                            <div class="position-relative mb-4">
+                                <div class="position-absolute top-0 start-50 translate-middle" 
+                                     style="width: 40px; height: 40px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 1.2rem; z-index: 2;">
+                                    1
+                                </div>
+                                <div class="position-relative d-inline-block" style="margin-top: 20px;">
+                                    <div class="position-absolute top-50 start-50 translate-middle" 
+                                         style="width: 80px; height: 80px; background: rgba(16, 185, 129, 0.1); border-radius: 50%;"></div>
+                                    <i class="fas fa-shield-halved position-relative" 
+                                       style="font-size: 2.5rem; color: var(--primary-green); z-index: 1;"></i>
+                                </div>
+                            </div>
+                            <h5 style="color: var(--gray-800); font-weight: 600; margin-bottom: 1rem;">Secure Connection</h5>
+                            <p style="color: var(--gray-600); font-size: 0.95rem; line-height: 1.6;">
+                                Safely connect your QuickBooks Online account using industry-standard OAuth 2.0 encryption
+                            </p>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="position-relative mb-4">
+                                <div class="position-absolute top-0 start-50 translate-middle" 
+                                     style="width: 40px; height: 40px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 1.2rem; z-index: 2;">
+                                    2
+                                </div>
+                                <div class="position-relative d-inline-block" style="margin-top: 20px;">
+                                    <div class="position-absolute top-50 start-50 translate-middle" 
+                                         style="width: 80px; height: 80px; background: rgba(16, 185, 129, 0.1); border-radius: 50%;"></div>
+                                    <i class="fas fa-message-dots position-relative" 
+                                       style="font-size: 2.5rem; color: var(--primary-green); z-index: 1;"></i>
+                                </div>
+                            </div>
+                            <h5 style="color: var(--gray-800); font-weight: 600; margin-bottom: 1rem;">Natural Conversation</h5>
+                            <p style="color: var(--gray-600); font-size: 0.95rem; line-height: 1.6;">
+                                Ask questions about your finances using everyday language - no technical knowledge required
+                            </p>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="position-relative mb-4">
+                                <div class="position-absolute top-0 start-50 translate-middle" 
+                                     style="width: 40px; height: 40px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 1.2rem; z-index: 2;">
+                                    3
+                                </div>
+                                <div class="position-relative d-inline-block" style="margin-top: 20px;">
+                                    <div class="position-absolute top-50 start-50 translate-middle" 
+                                         style="width: 80px; height: 80px; background: rgba(16, 185, 129, 0.1); border-radius: 50%;"></div>
+                                    <i class="fas fa-lightbulb position-relative" 
+                                       style="font-size: 2.5rem; color: var(--primary-green); z-index: 1;"></i>
+                                </div>
+                            </div>
+                            <h5 style="color: var(--gray-800); font-weight: 600; margin-bottom: 1rem;">Smart Insights</h5>
+                            <p style="color: var(--gray-600); font-size: 0.95rem; line-height: 1.6;">
+                                Receive intelligent, actionable insights powered by advanced AI and your real financial data
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
