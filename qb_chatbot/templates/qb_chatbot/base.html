@@ -14,13 +14,15 @@
     
     <style>
         :root {
-            --primary-green: #10B981;
-            --primary-green-dark: #059669;
-            --primary-green-light: #34D399;
-            --secondary-green: #065F46;
-            --accent-green: #ECFDF5;
-            --success-green: #059669;
-            --white: #FFFFFF;
+            --primary-orange: #FF6B35;
+            --primary-orange-dark: #E85A2A;
+            --primary-orange-light: #FF8C5A;
+            --secondary-orange: #FF9F66;
+            --accent-orange: #FFF5F0;
+            --success-orange: #FF6B35;
+            --black: #0A0A0A;
+            --black-light: #1A1A1A;
+            --black-lighter: #2A2A2A;
             --gray-50: #F9FAFB;
             --gray-100: #F3F4F6;
             --gray-200: #E5E7EB;
@@ -31,12 +33,15 @@
             --gray-700: #374151;
             --gray-800: #1F2937;
             --gray-900: #111827;
+            --white: #FFFFFF;
             --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
             --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
             --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
             --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-            --gradient-primary: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-green-dark) 100%);
-            --gradient-accent: linear-gradient(135deg, var(--accent-green) 0%, rgba(16, 185, 129, 0.1) 100%);
+            --shadow-glow: 0 0 30px rgba(255, 107, 53, 0.3);
+            --gradient-primary: linear-gradient(135deg, var(--primary-orange) 0%, var(--primary-orange-dark) 100%);
+            --gradient-accent: linear-gradient(135deg, var(--accent-orange) 0%, rgba(255, 107, 53, 0.1) 100%);
+            --gradient-dark: linear-gradient(135deg, var(--black) 0%, var(--black-light) 100%);
         }
 
         * {
@@ -45,8 +50,8 @@
 
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, var(--gray-50) 0%, var(--white) 100%);
-            color: var(--gray-800);
+            background: var(--black);
+            color: var(--white);
             line-height: 1.6;
             min-height: 100vh;
             position: relative;
@@ -60,18 +65,19 @@
             right: 0;
             bottom: 0;
             background: 
-                radial-gradient(circle at 20% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.08) 0%, transparent 50%);
+                radial-gradient(circle at 20% 80%, rgba(255, 107, 53, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 107, 53, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(255, 107, 53, 0.03) 0%, transparent 100%);
             pointer-events: none;
             z-index: -1;
         }
 
         /* Navigation */
         .navbar {
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(10, 10, 10, 0.98);
             backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(16, 185, 129, 0.1);
-            box-shadow: var(--shadow-sm);
+            border-bottom: 2px solid rgba(255, 107, 53, 0.3);
+            box-shadow: 0 4px 20px rgba(255, 107, 53, 0.15);
             transition: all 0.3s ease;
             padding: 1rem 0;
         }
@@ -79,28 +85,26 @@
         .navbar-brand {
             font-weight: 700;
             font-size: 1.5rem;
-            color: var(--primary-green) !important;
+            color: var(--primary-orange) !important;
             display: flex;
             align-items: center;
             transition: all 0.3s ease;
         }
 
         .navbar-brand:hover {
-            color: var(--primary-green-dark) !important;
+            color: var(--primary-orange-light) !important;
             transform: translateY(-1px);
+            filter: drop-shadow(0 0 10px rgba(255, 107, 53, 0.5));
         }
 
-        .navbar-brand i {
-            background: var(--gradient-primary);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+        .navbar-brand .robot-logo {
             margin-right: 0.75rem;
             font-size: 1.75rem;
+            filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.4));
         }
 
         .nav-link {
-            color: var(--gray-600) !important;
+            color: var(--gray-300) !important;
             font-weight: 500;
             padding: 0.75rem 1rem !important;
             border-radius: 12px;
@@ -110,14 +114,14 @@
         }
 
         .nav-link:hover {
-            color: var(--primary-green) !important;
-            background: var(--accent-green);
+            color: var(--primary-orange) !important;
+            background: rgba(255, 107, 53, 0.15);
             transform: translateY(-2px);
         }
 
         .nav-link.active {
-            color: var(--primary-green) !important;
-            background: var(--accent-green);
+            color: var(--primary-orange) !important;
+            background: rgba(255, 107, 53, 0.15);
         }
 
         /* Buttons */
@@ -158,31 +162,31 @@
         }
 
         .btn-qb-secondary {
-            background: var(--white);
-            border: 2px solid var(--gray-200);
+            background: transparent;
+            border: 2px solid rgba(255, 107, 53, 0.5);
             border-radius: 12px;
             font-weight: 600;
             padding: 0.875rem 2rem;
-            color: var(--gray-700);
+            color: var(--primary-orange);
             transition: all 0.3s ease;
             box-shadow: var(--shadow-sm);
         }
 
         .btn-qb-secondary:hover {
-            background: var(--gray-50);
-            border-color: var(--primary-green);
-            color: var(--primary-green);
+            background: rgba(255, 107, 53, 0.1);
+            border-color: var(--primary-orange);
+            color: var(--primary-orange-light);
             transform: translateY(-2px);
-            box-shadow: var(--shadow-md);
+            box-shadow: 0 4px 20px rgba(255, 107, 53, 0.3);
         }
 
         /* Cards */
         .qb-card {
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(26, 26, 26, 0.95);
             backdrop-filter: blur(20px);
-            border: 1px solid rgba(16, 185, 129, 0.1);
+            border: 2px solid rgba(255, 107, 53, 0.2);
             border-radius: 20px;
-            box-shadow: var(--shadow-lg);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
             overflow: hidden;
@@ -202,8 +206,8 @@
 
         .qb-card:hover {
             transform: translateY(-8px);
-            box-shadow: var(--shadow-xl);
-            border-color: rgba(16, 185, 129, 0.2);
+            box-shadow: 0 12px 48px rgba(255, 107, 53, 0.3);
+            border-color: rgba(255, 107, 53, 0.5);
         }
 
         .qb-card:hover::before {
@@ -212,7 +216,7 @@
 
         /* Status indicators */
         .status-connected {
-            color: var(--success-green);
+            color: var(--primary-orange);
             font-weight: 600;
             display: inline-flex;
             align-items: center;
@@ -223,9 +227,10 @@
             content: '';
             width: 8px;
             height: 8px;
-            background: var(--success-green);
+            background: var(--primary-orange);
             border-radius: 50%;
             animation: pulse 2s infinite;
+            box-shadow: 0 0 10px var(--primary-orange);
         }
 
         .status-disconnected {
@@ -256,46 +261,48 @@
         }
 
         .alert-success {
-            background: rgba(16, 185, 129, 0.1);
-            color: var(--secondary-green);
-            border-left-color: var(--success-green);
+            background: rgba(255, 107, 53, 0.15);
+            color: var(--primary-orange-light);
+            border-left-color: var(--primary-orange);
         }
 
         .alert-info {
-            background: rgba(59, 130, 246, 0.1);
-            color: #1E40AF;
+            background: rgba(59, 130, 246, 0.15);
+            color: #60A5FA;
             border-left-color: #3B82F6;
         }
 
         .alert-warning {
-            background: rgba(245, 158, 11, 0.1);
-            color: #92400E;
+            background: rgba(245, 158, 11, 0.15);
+            color: #FCD34D;
             border-left-color: #F59E0B;
         }
 
         .alert-danger, .alert-error {
-            background: rgba(239, 68, 68, 0.1);
-            color: #991B1B;
+            background: rgba(239, 68, 68, 0.15);
+            color: #F87171;
             border-left-color: #EF4444;
         }
 
         /* Footer */
         .footer {
-            background: linear-gradient(135deg, var(--gray-900) 0%, var(--gray-800) 100%);
-            color: var(--gray-300);
+            background: linear-gradient(135deg, var(--black) 0%, var(--black-light) 100%);
+            color: var(--gray-400);
             padding: 3rem 0 2rem;
             margin-top: 5rem;
             position: relative;
+            border-top: 2px solid rgba(255, 107, 53, 0.3);
         }
 
         .footer::before {
             content: '';
             position: absolute;
-            top: 0;
+            top: -2px;
             left: 0;
             right: 0;
-            height: 1px;
+            height: 2px;
             background: var(--gradient-primary);
+            box-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
         }
 
         /* Animations */
@@ -321,11 +328,11 @@
 
         /* Dropdown */
         .dropdown-menu {
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(26, 26, 26, 0.98);
             backdrop-filter: blur(20px);
-            border: 1px solid rgba(16, 185, 129, 0.1);
+            border: 2px solid rgba(255, 107, 53, 0.3);
             border-radius: 16px;
-            box-shadow: var(--shadow-xl);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
             padding: 0.75rem;
             margin-top: 0.5rem;
         }
@@ -334,14 +341,21 @@
             border-radius: 12px;
             padding: 0.75rem 1rem;
             font-weight: 500;
-            color: var(--gray-700);
+            color: var(--gray-300);
             transition: all 0.3s ease;
         }
 
         .dropdown-item:hover {
-            background: var(--accent-green);
-            color: var(--primary-green);
+            background: rgba(255, 107, 53, 0.15);
+            color: var(--primary-orange);
             transform: translateX(4px);
+        }
+        
+        /* Robot Logo SVG */
+        .robot-logo svg {
+            width: 32px;
+            height: 32px;
+            filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.4));
         }
 
         /* Responsive */
@@ -368,12 +382,51 @@
     <nav class="navbar navbar-expand-lg fixed-top">
         <div class="container">
             <a class="navbar-brand" href="{% url 'qb_chatbot:home' %}">
-                <i class="fas fa-brain"></i>
+                <span class="robot-logo">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Robot Head -->
+                        <rect x="25" y="30" width="50" height="45" rx="8" fill="url(#robotGradient)" stroke="#FF6B35" stroke-width="2"/>
+                        
+                        <!-- Antenna -->
+                        <line x1="50" y1="30" x2="50" y2="18" stroke="#FF6B35" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="50" cy="15" r="4" fill="#FF6B35">
+                            <animate attributeName="opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite"/>
+                        </circle>
+                        
+                        <!-- Eyes -->
+                        <circle cx="38" cy="45" r="5" fill="#FF6B35">
+                            <animate attributeName="fill" values="#FF6B35;#FF8C5A;#FF6B35" dur="2s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="62" cy="45" r="5" fill="#FF6B35">
+                            <animate attributeName="fill" values="#FF6B35;#FF8C5A;#FF6B35" dur="2s" repeatCount="indefinite"/>
+                        </circle>
+                        
+                        <!-- Mouth/Display -->
+                        <rect x="35" y="60" width="30" height="8" rx="4" fill="none" stroke="#FF6B35" stroke-width="2"/>
+                        <line x1="40" y1="64" x2="45" y2="64" stroke="#FF6B35" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="50" y1="64" x2="55" y2="64" stroke="#FF6B35" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="60" y1="64" x2="60" y2="64" stroke="#FF6B35" stroke-width="2" stroke-linecap="round"/>
+                        
+                        <!-- Ears/Sensors -->
+                        <rect x="18" y="42" width="7" height="12" rx="2" fill="#1A1A1A" stroke="#FF6B35" stroke-width="1.5"/>
+                        <rect x="75" y="42" width="7" height="12" rx="2" fill="#1A1A1A" stroke="#FF6B35" stroke-width="1.5"/>
+                        
+                        <!-- Body Connector -->
+                        <rect x="46" y="75" width="8" height="8" rx="2" fill="#FF6B35"/>
+                        
+                        <defs>
+                            <linearGradient id="robotGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#1A1A1A;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#0A0A0A;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </span>
                 FloPro QBChat
             </a>
             
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
-                    style="border: none; color: var(--primary-green);">
+                    style="border: none; color: var(--primary-orange);">
                 <i class="fas fa-bars"></i>
             </button>
             
@@ -458,9 +511,29 @@
             <div class="row align-items-center">
                 <div class="col-md-6">
                     <div class="d-flex align-items-center">
-                        <i class="fas fa-brain me-3" style="font-size: 1.5rem; color: var(--primary-green);"></i>
+                        <span class="robot-logo me-3" style="width: 40px;">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="25" y="30" width="50" height="45" rx="8" fill="url(#robotGradient2)" stroke="#FF6B35" stroke-width="2"/>
+                                <line x1="50" y1="30" x2="50" y2="18" stroke="#FF6B35" stroke-width="2.5" stroke-linecap="round"/>
+                                <circle cx="50" cy="15" r="4" fill="#FF6B35"/>
+                                <circle cx="38" cy="45" r="5" fill="#FF6B35"/>
+                                <circle cx="62" cy="45" r="5" fill="#FF6B35"/>
+                                <rect x="35" y="60" width="30" height="8" rx="4" fill="none" stroke="#FF6B35" stroke-width="2"/>
+                                <line x1="40" y1="64" x2="45" y2="64" stroke="#FF6B35" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="50" y1="64" x2="55" y2="64" stroke="#FF6B35" stroke-width="2" stroke-linecap="round"/>
+                                <rect x="18" y="42" width="7" height="12" rx="2" fill="#1A1A1A" stroke="#FF6B35" stroke-width="1.5"/>
+                                <rect x="75" y="42" width="7" height="12" rx="2" fill="#1A1A1A" stroke="#FF6B35" stroke-width="1.5"/>
+                                <rect x="46" y="75" width="8" height="8" rx="2" fill="#FF6B35"/>
+                                <defs>
+                                    <linearGradient id="robotGradient2" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#1A1A1A;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#0A0A0A;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </span>
                         <div>
-                            <h6 class="mb-0 text-white">QuickBooks AI Assistant</h6>
+                            <h6 class="mb-0" style="color: var(--primary-orange); font-weight: 600;">FloPro QBChat</h6>
                             <small class="text-muted">Intelligent financial insights powered by AI</small>
                         </div>
                     </div>
@@ -469,23 +542,23 @@
                     <div class="d-flex justify-content-md-end justify-content-center align-items-center gap-4">
                         <span class="text-muted small">Built with</span>
                         <div class="d-flex align-items-center gap-2">
-                            <i class="fab fa-python text-warning"></i>
+                            <i class="fab fa-python" style="color: var(--primary-orange);"></i>
                             <span class="text-muted small">Django</span>
                         </div>
                         <div class="d-flex align-items-center gap-2">
-                            <i class="fas fa-robot text-success"></i>
+                            <i class="fas fa-robot" style="color: var(--primary-orange);"></i>
                             <span class="text-muted small">LangChain</span>
                         </div>
                         <div class="d-flex align-items-center gap-2">
-                            <i class="fas fa-brain" style="color: var(--primary-green);"></i>
+                            <i class="fas fa-brain" style="color: var(--primary-orange);"></i>
                             <span class="text-muted small">OpenAI</span>
                         </div>
                     </div>
                 </div>
             </div>
-            <hr style="border-color: var(--gray-700); margin: 2rem 0 1rem;">
+            <hr style="border-color: rgba(255, 107, 53, 0.2); margin: 2rem 0 1rem;">
             <div class="text-center">
-                <small class="text-muted">© 2024 QuickBooks AI Assistant. Transforming financial management with artificial intelligence.</small>
+                <small class="text-muted">© 2024 FloPro QBChat. Transforming financial management with artificial intelligence.</small>
             </div>
         </div>
     </footer>

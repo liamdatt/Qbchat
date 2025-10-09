@@ -10,17 +10,42 @@
             <div class="text-center mb-5 fade-in-up">
                 <div class="position-relative d-inline-block mb-4">
                     <div class="position-absolute top-50 start-50 translate-middle" 
-                         style="width: 120px; height: 120px; background: var(--gradient-accent); border-radius: 50%; filter: blur(20px); opacity: 0.6;"></div>
-                    <i class="fas fa-brain position-relative" 
-                       style="font-size: 4rem; color: var(--primary-green); z-index: 1;"></i>
+                         style="width: 120px; height: 120px; background: radial-gradient(circle, rgba(255, 107, 53, 0.3) 0%, transparent 70%); border-radius: 50%; filter: blur(20px);"></div>
+                    <div class="robot-logo position-relative" style="width: 80px; height: 80px; margin: 0 auto; z-index: 1;">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="25" y="30" width="50" height="45" rx="8" fill="url(#heroRobotGradient)" stroke="#FF6B35" stroke-width="3"/>
+                            <line x1="50" y1="30" x2="50" y2="18" stroke="#FF6B35" stroke-width="3" stroke-linecap="round"/>
+                            <circle cx="50" cy="15" r="5" fill="#FF6B35">
+                                <animate attributeName="opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite"/>
+                            </circle>
+                            <circle cx="38" cy="45" r="6" fill="#FF6B35">
+                                <animate attributeName="fill" values="#FF6B35;#FF8C5A;#FF6B35" dur="2s" repeatCount="indefinite"/>
+                            </circle>
+                            <circle cx="62" cy="45" r="6" fill="#FF6B35">
+                                <animate attributeName="fill" values="#FF6B35;#FF8C5A;#FF6B35" dur="2s" repeatCount="indefinite"/>
+                            </circle>
+                            <rect x="35" y="60" width="30" height="10" rx="5" fill="none" stroke="#FF6B35" stroke-width="2"/>
+                            <line x1="40" y1="65" x2="45" y2="65" stroke="#FF6B35" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="50" y1="65" x2="55" y2="65" stroke="#FF6B35" stroke-width="2" stroke-linecap="round"/>
+                            <rect x="18" y="42" width="7" height="12" rx="2" fill="#1A1A1A" stroke="#FF6B35" stroke-width="2"/>
+                            <rect x="75" y="42" width="7" height="12" rx="2" fill="#1A1A1A" stroke="#FF6B35" stroke-width="2"/>
+                            <rect x="46" y="75" width="8" height="10" rx="2" fill="#FF6B35"/>
+                            <defs>
+                                <linearGradient id="heroRobotGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#2A2A2A;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#1A1A1A;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
                 </div>
-                <h1 class="display-3 fw-bold mb-4" style="color: var(--gray-900); line-height: 1.1;">
+                <h1 class="display-3 fw-bold mb-4" style="color: var(--white); line-height: 1.1;">
                     Your Intelligent
                     <span style="background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
                         Financial Assistant
                     </span>
                 </h1>
-                <p class="lead mb-5" style="color: var(--gray-600); max-width: 600px; margin: 0 auto; font-size: 1.25rem;">
+                <p class="lead mb-5" style="color: var(--gray-400); max-width: 600px; margin: 0 auto; font-size: 1.25rem;">
                     Transform your QuickBooks data into actionable insights with the power of artificial intelligence. 
                     Ask questions, get instant answers, and make smarter financial decisions.
                 </p>
@@ -35,13 +60,13 @@
                                 <div class="text-center mb-4">
                                     <div class="position-relative d-inline-block mb-3">
                                         <div class="position-absolute top-50 start-50 translate-middle" 
-                                             style="width: 80px; height: 80px; background: rgba(16, 185, 129, 0.1); border-radius: 50%; animation: pulse 2s infinite;"></div>
+                                             style="width: 80px; height: 80px; background: rgba(255, 107, 53, 0.2); border-radius: 50%; animation: pulse 2s infinite;"></div>
                                         <i class="fas fa-check-circle position-relative" 
-                                           style="font-size: 3rem; color: var(--success-green); z-index: 1;"></i>
+                                           style="font-size: 3rem; color: var(--primary-orange); z-index: 1;"></i>
                                     </div>
                                     <h3 class="status-connected mb-2" style="font-size: 1.5rem;">Connected to QuickBooks</h3>
                                     {% if company_name %}
-                                        <p class="mb-2" style="color: var(--gray-600); font-size: 1.1rem; font-weight: 500;">{{ company_name }}</p>
+                                        <p class="mb-2" style="color: var(--gray-400); font-size: 1.1rem; font-weight: 500;">{{ company_name }}</p>
                                     {% endif %}
                                     {% if connection_date %}
                                         <small style="color: var(--gray-500);">Connected on {{ connection_date|date:"F d, Y" }}</small>
@@ -62,10 +87,10 @@
                                 <div class="text-center mb-4">
                                     <div class="position-relative d-inline-block mb-3">
                                         <i class="fas fa-plug-circle-exclamation" 
-                                           style="font-size: 3rem; color: var(--gray-400);"></i>
+                                           style="font-size: 3rem; color: var(--gray-600);"></i>
                                     </div>
                                     <h3 class="status-disconnected mb-2" style="font-size: 1.5rem;">QuickBooks Not Connected</h3>
-                                    <p style="color: var(--gray-600); font-size: 1.1rem; max-width: 400px; margin: 0 auto;">
+                                    <p style="color: var(--gray-400); font-size: 1.1rem; max-width: 400px; margin: 0 auto;">
                                         Connect your QuickBooks Online account to unlock the full power of AI-driven financial insights
                                     </p>
                                 </div>
@@ -98,12 +123,12 @@
                         <div class="card-body text-center p-4">
                             <div class="position-relative d-inline-block mb-3">
                                 <div class="position-absolute top-50 start-50 translate-middle" 
-                                     style="width: 60px; height: 60px; background: rgba(16, 185, 129, 0.1); border-radius: 50%;"></div>
+                                     style="width: 60px; height: 60px; background: rgba(255, 107, 53, 0.15); border-radius: 50%;"></div>
                                 <i class="fas fa-chart-line position-relative" 
-                                   style="font-size: 2.5rem; color: var(--primary-green); z-index: 1;"></i>
+                                   style="font-size: 2.5rem; color: var(--primary-orange); z-index: 1; filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.3));"></i>
                             </div>
-                            <h5 class="card-title mb-3" style="color: var(--gray-800); font-weight: 600;">Account Balances</h5>
-                            <p class="card-text" style="color: var(--gray-600); font-size: 0.95rem; line-height: 1.6;">
+                            <h5 class="card-title mb-3" style="color: var(--white); font-weight: 600;">Account Balances</h5>
+                            <p class="card-text" style="color: var(--gray-400); font-size: 0.95rem; line-height: 1.6;">
                                 Get real-time account balances and financial summaries with simple, natural questions
                             </p>
                         </div>
@@ -115,12 +140,12 @@
                         <div class="card-body text-center p-4">
                             <div class="position-relative d-inline-block mb-3">
                                 <div class="position-absolute top-50 start-50 translate-middle" 
-                                     style="width: 60px; height: 60px; background: rgba(16, 185, 129, 0.1); border-radius: 50%;"></div>
+                                     style="width: 60px; height: 60px; background: rgba(255, 107, 53, 0.15); border-radius: 50%;"></div>
                                 <i class="fas fa-exchange-alt position-relative" 
-                                   style="font-size: 2.5rem; color: var(--primary-green); z-index: 1;"></i>
+                                   style="font-size: 2.5rem; color: var(--primary-orange); z-index: 1; filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.3));"></i>
                             </div>
-                            <h5 class="card-title mb-3" style="color: var(--gray-800); font-weight: 600;">Smart Transactions</h5>
-                            <p class="card-text" style="color: var(--gray-600); font-size: 0.95rem; line-height: 1.6;">
+                            <h5 class="card-title mb-3" style="color: var(--white); font-weight: 600;">Smart Transactions</h5>
+                            <p class="card-text" style="color: var(--gray-400); font-size: 0.95rem; line-height: 1.6;">
                                 Analyze transactions, payments, and invoices using conversational AI queries
                             </p>
                         </div>
@@ -132,12 +157,12 @@
                         <div class="card-body text-center p-4">
                             <div class="position-relative d-inline-block mb-3">
                                 <div class="position-absolute top-50 start-50 translate-middle" 
-                                     style="width: 60px; height: 60px; background: rgba(16, 185, 129, 0.1); border-radius: 50%;"></div>
+                                     style="width: 60px; height: 60px; background: rgba(255, 107, 53, 0.15); border-radius: 50%;"></div>
                                 <i class="fas fa-users position-relative" 
-                                   style="font-size: 2.5rem; color: var(--primary-green); z-index: 1;"></i>
+                                   style="font-size: 2.5rem; color: var(--primary-orange); z-index: 1; filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.3));"></i>
                             </div>
-                            <h5 class="card-title mb-3" style="color: var(--gray-800); font-weight: 600;">Customer Insights</h5>
-                            <p class="card-text" style="color: var(--gray-600); font-size: 0.95rem; line-height: 1.6;">
+                            <h5 class="card-title mb-3" style="color: var(--white); font-weight: 600;">Customer Insights</h5>
+                            <p class="card-text" style="color: var(--gray-400); font-size: 0.95rem; line-height: 1.6;">
                                 Discover customer patterns, vendor relationships, and business connections
                             </p>
                         </div>
@@ -149,12 +174,12 @@
                         <div class="card-body text-center p-4">
                             <div class="position-relative d-inline-block mb-3">
                                 <div class="position-absolute top-50 start-50 translate-middle" 
-                                     style="width: 60px; height: 60px; background: rgba(16, 185, 129, 0.1); border-radius: 50%;"></div>
+                                     style="width: 60px; height: 60px; background: rgba(255, 107, 53, 0.15); border-radius: 50%;"></div>
                                 <i class="fas fa-file-invoice-dollar position-relative" 
-                                   style="font-size: 2.5rem; color: var(--primary-green); z-index: 1;"></i>
+                                   style="font-size: 2.5rem; color: var(--primary-orange); z-index: 1; filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.3));"></i>
                             </div>
-                            <h5 class="card-title mb-3" style="color: var(--gray-800); font-weight: 600;">Financial Reports</h5>
-                            <p class="card-text" style="color: var(--gray-600); font-size: 0.95rem; line-height: 1.6;">
+                            <h5 class="card-title mb-3" style="color: var(--white); font-weight: 600;">Financial Reports</h5>
+                            <p class="card-text" style="color: var(--gray-400); font-size: 0.95rem; line-height: 1.6;">
                                 Generate insights from P&L statements, balance sheets, and cash flow data
                             </p>
                         </div>
@@ -166,10 +191,10 @@
             <div class="qb-card fade-in-up" style="animation-delay: 0.7s;">
                 <div class="card-body p-5">
                     <div class="text-center mb-5">
-                        <h3 style="color: var(--gray-800); font-weight: 700; font-size: 2rem;">
+                        <h3 style="color: var(--white); font-weight: 700; font-size: 2rem;">
                             How It Works
                         </h3>
-                        <p style="color: var(--gray-600); font-size: 1.1rem; margin-top: 1rem;">
+                        <p style="color: var(--gray-400); font-size: 1.1rem; margin-top: 1rem;">
                             Get started with your AI financial assistant in three simple steps
                         </p>
                     </div>
@@ -178,18 +203,18 @@
                         <div class="col-md-4">
                             <div class="position-relative mb-4">
                                 <div class="position-absolute top-0 start-50 translate-middle" 
-                                     style="width: 40px; height: 40px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 1.2rem; z-index: 2;">
+                                     style="width: 40px; height: 40px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 1.2rem; z-index: 2; box-shadow: 0 0 20px rgba(255, 107, 53, 0.5);">
                                     1
                                 </div>
                                 <div class="position-relative d-inline-block" style="margin-top: 20px;">
                                     <div class="position-absolute top-50 start-50 translate-middle" 
-                                         style="width: 80px; height: 80px; background: rgba(16, 185, 129, 0.1); border-radius: 50%;"></div>
+                                         style="width: 80px; height: 80px; background: rgba(255, 107, 53, 0.15); border-radius: 50%;"></div>
                                     <i class="fas fa-shield-halved position-relative" 
-                                       style="font-size: 2.5rem; color: var(--primary-green); z-index: 1;"></i>
+                                       style="font-size: 2.5rem; color: var(--primary-orange); z-index: 1; filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.3));"></i>
                                 </div>
                             </div>
-                            <h5 style="color: var(--gray-800); font-weight: 600; margin-bottom: 1rem;">Secure Connection</h5>
-                            <p style="color: var(--gray-600); font-size: 0.95rem; line-height: 1.6;">
+                            <h5 style="color: var(--white); font-weight: 600; margin-bottom: 1rem;">Secure Connection</h5>
+                            <p style="color: var(--gray-400); font-size: 0.95rem; line-height: 1.6;">
                                 Safely connect your QuickBooks Online account using industry-standard OAuth 2.0 encryption
                             </p>
                         </div>
@@ -197,18 +222,18 @@
                         <div class="col-md-4">
                             <div class="position-relative mb-4">
                                 <div class="position-absolute top-0 start-50 translate-middle" 
-                                     style="width: 40px; height: 40px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 1.2rem; z-index: 2;">
+                                     style="width: 40px; height: 40px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 1.2rem; z-index: 2; box-shadow: 0 0 20px rgba(255, 107, 53, 0.5);">
                                     2
                                 </div>
                                 <div class="position-relative d-inline-block" style="margin-top: 20px;">
                                     <div class="position-absolute top-50 start-50 translate-middle" 
-                                         style="width: 80px; height: 80px; background: rgba(16, 185, 129, 0.1); border-radius: 50%;"></div>
+                                         style="width: 80px; height: 80px; background: rgba(255, 107, 53, 0.15); border-radius: 50%;"></div>
                                     <i class="fas fa-message-dots position-relative" 
-                                       style="font-size: 2.5rem; color: var(--primary-green); z-index: 1;"></i>
+                                       style="font-size: 2.5rem; color: var(--primary-orange); z-index: 1; filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.3));"></i>
                                 </div>
                             </div>
-                            <h5 style="color: var(--gray-800); font-weight: 600; margin-bottom: 1rem;">Natural Conversation</h5>
-                            <p style="color: var(--gray-600); font-size: 0.95rem; line-height: 1.6;">
+                            <h5 style="color: var(--white); font-weight: 600; margin-bottom: 1rem;">Natural Conversation</h5>
+                            <p style="color: var(--gray-400); font-size: 0.95rem; line-height: 1.6;">
                                 Ask questions about your finances using everyday language - no technical knowledge required
                             </p>
                         </div>
@@ -216,18 +241,18 @@
                         <div class="col-md-4">
                             <div class="position-relative mb-4">
                                 <div class="position-absolute top-0 start-50 translate-middle" 
-                                     style="width: 40px; height: 40px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 1.2rem; z-index: 2;">
+                                     style="width: 40px; height: 40px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 1.2rem; z-index: 2; box-shadow: 0 0 20px rgba(255, 107, 53, 0.5);">
                                     3
                                 </div>
                                 <div class="position-relative d-inline-block" style="margin-top: 20px;">
                                     <div class="position-absolute top-50 start-50 translate-middle" 
-                                         style="width: 80px; height: 80px; background: rgba(16, 185, 129, 0.1); border-radius: 50%;"></div>
+                                         style="width: 80px; height: 80px; background: rgba(255, 107, 53, 0.15); border-radius: 50%;"></div>
                                     <i class="fas fa-lightbulb position-relative" 
-                                       style="font-size: 2.5rem; color: var(--primary-green); z-index: 1;"></i>
+                                       style="font-size: 2.5rem; color: var(--primary-orange); z-index: 1; filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.3));"></i>
                                 </div>
                             </div>
-                            <h5 style="color: var(--gray-800); font-weight: 600; margin-bottom: 1rem;">Smart Insights</h5>
-                            <p style="color: var(--gray-600); font-size: 0.95rem; line-height: 1.6;">
+                            <h5 style="color: var(--white); font-weight: 600; margin-bottom: 1rem;">Smart Insights</h5>
+                            <p style="color: var(--gray-400); font-size: 0.95rem; line-height: 1.6;">
                                 Receive intelligent, actionable insights powered by advanced AI and your real financial data
                             </p>
                         </div>

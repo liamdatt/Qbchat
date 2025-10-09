@@ -11,14 +11,35 @@
                     <div class="text-center mb-5">
                         <div class="position-relative d-inline-block mb-3">
                             <div class="position-absolute top-50 start-50 translate-middle" 
-                                 style="width: 60px; height: 60px; background: var(--gradient-accent); border-radius: 50%; filter: blur(15px); opacity: 0.7;"></div>
-                            <i class="fas fa-brain position-relative" 
-                               style="font-size: 2.5rem; color: var(--primary-green); z-index: 1;"></i>
+                                 style="width: 80px; height: 80px; background: radial-gradient(circle, rgba(255, 107, 53, 0.3) 0%, transparent 70%); border-radius: 50%; filter: blur(20px);"></div>
+                            <div class="robot-logo position-relative" style="width: 60px; height: 60px; margin: 0 auto; z-index: 1;">
+                                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="25" y="30" width="50" height="45" rx="8" fill="url(#loginRobotGradient)" stroke="#FF6B35" stroke-width="3"/>
+                                    <line x1="50" y1="30" x2="50" y2="18" stroke="#FF6B35" stroke-width="3" stroke-linecap="round"/>
+                                    <circle cx="50" cy="15" r="5" fill="#FF6B35">
+                                        <animate attributeName="opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite"/>
+                                    </circle>
+                                    <circle cx="38" cy="45" r="6" fill="#FF6B35"/>
+                                    <circle cx="62" cy="45" r="6" fill="#FF6B35"/>
+                                    <rect x="35" y="60" width="30" height="10" rx="5" fill="none" stroke="#FF6B35" stroke-width="2"/>
+                                    <line x1="40" y1="65" x2="45" y2="65" stroke="#FF6B35" stroke-width="2" stroke-linecap="round"/>
+                                    <line x1="50" y1="65" x2="55" y2="65" stroke="#FF6B35" stroke-width="2" stroke-linecap="round"/>
+                                    <rect x="18" y="42" width="7" height="12" rx="2" fill="#1A1A1A" stroke="#FF6B35" stroke-width="2"/>
+                                    <rect x="75" y="42" width="7" height="12" rx="2" fill="#1A1A1A" stroke="#FF6B35" stroke-width="2"/>
+                                    <rect x="46" y="75" width="8" height="10" rx="2" fill="#FF6B35"/>
+                                    <defs>
+                                        <linearGradient id="loginRobotGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" style="stop-color:#2A2A2A;stop-opacity:1" />
+                                            <stop offset="100%" style="stop-color:#1A1A1A;stop-opacity:1" />
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </div>
                         </div>
-                        <h2 style="color: var(--gray-900); font-weight: 700; margin-bottom: 0.5rem;">
+                        <h2 style="color: var(--white); font-weight: 700; margin-bottom: 0.5rem;">
                             Welcome Back
                         </h2>
-                        <p style="color: var(--gray-600); font-size: 1rem;">
+                        <p style="color: var(--gray-400); font-size: 1rem;">
                             Sign in to access your AI financial assistant
                         </p>
                     </div>
@@ -28,22 +49,22 @@
                         
                         <div class="mb-4">
                             <label for="{{ form.username.id_for_label }}" class="form-label" 
-                                   style="color: var(--gray-700); font-weight: 500;">Username</label>
+                                   style="color: var(--gray-300); font-weight: 500;">Username</label>
                             <input type="text" class="form-control" id="{{ form.username.id_for_label }}" 
                                    name="{{ form.username.name }}" value="{{ form.username.value|default:'' }}" 
-                                   style="border: 2px solid var(--gray-200); border-radius: 12px; padding: 0.875rem 1rem; font-size: 1rem; transition: all 0.3s ease;"
-                                   onfocus="this.style.borderColor='var(--primary-green)'; this.style.boxShadow='0 0 0 3px rgba(16, 185, 129, 0.1)'"
-                                   onblur="this.style.borderColor='var(--gray-200)'; this.style.boxShadow='none'">
+                                   style="border: 2px solid rgba(255, 107, 53, 0.3); border-radius: 12px; padding: 0.875rem 1rem; font-size: 1rem; transition: all 0.3s ease; background: var(--black-lighter); color: var(--white);"
+                                   onfocus="this.style.borderColor='var(--primary-orange)'; this.style.boxShadow='0 0 0 3px rgba(255, 107, 53, 0.2)'"
+                                   onblur="this.style.borderColor='rgba(255, 107, 53, 0.3)'; this.style.boxShadow='none'">
                         </div>
                         
                         <div class="mb-4">
                             <label for="{{ form.password.id_for_label }}" class="form-label" 
-                                   style="color: var(--gray-700); font-weight: 500;">Password</label>
+                                   style="color: var(--gray-300); font-weight: 500;">Password</label>
                             <input type="password" class="form-control" id="{{ form.password.id_for_label }}" 
                                    name="{{ form.password.name }}"
-                                   style="border: 2px solid var(--gray-200); border-radius: 12px; padding: 0.875rem 1rem; font-size: 1rem; transition: all 0.3s ease;"
-                                   onfocus="this.style.borderColor='var(--primary-green)'; this.style.boxShadow='0 0 0 3px rgba(16, 185, 129, 0.1)'"
-                                   onblur="this.style.borderColor='var(--gray-200)'; this.style.boxShadow='none'">
+                                   style="border: 2px solid rgba(255, 107, 53, 0.3); border-radius: 12px; padding: 0.875rem 1rem; font-size: 1rem; transition: all 0.3s ease; background: var(--black-lighter); color: var(--white);"
+                                   onfocus="this.style.borderColor='var(--primary-orange)'; this.style.boxShadow='0 0 0 3px rgba(255, 107, 53, 0.2)'"
+                                   onblur="this.style.borderColor='rgba(255, 107, 53, 0.3)'; this.style.boxShadow='none'">
                         </div>
                         
                         <div class="d-grid mb-4">
@@ -55,14 +76,14 @@
                     </form>
                     
                     <div class="text-center">
-                        <div style="background: var(--gray-100); height: 1px; margin: 2rem 0; position: relative;">
-                            <span style="background: var(--white); color: var(--gray-500); padding: 0 1rem; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 0.9rem;">
+                        <div style="background: rgba(255, 107, 53, 0.2); height: 1px; margin: 2rem 0; position: relative;">
+                            <span style="background: rgba(26, 26, 26, 0.95); color: var(--gray-500); padding: 0 1rem; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 0.9rem;">
                                 or
                             </span>
                         </div>
-                        <p style="color: var(--gray-600); margin-bottom: 0;">
-                            New to QuickBooks AI? 
-                            <a href="{% url 'users:signup' %}" style="color: var(--primary-green); font-weight: 600; text-decoration: none;">
+                        <p style="color: var(--gray-400); margin-bottom: 0;">
+                            New to FloPro QBChat? 
+                            <a href="{% url 'users:signup' %}" style="color: var(--primary-orange); font-weight: 600; text-decoration: none;">
                                 Create your account
                             </a>
                         </p>

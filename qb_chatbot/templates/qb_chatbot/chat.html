@@ -8,14 +8,25 @@
     <div class="row">
         <div class="col-12">
             <div class="qb-card fade-in-up" style="height: calc(100vh - 140px); display: flex; flex-direction: column;">
-                <div class="card-header" style="background: var(--gradient-primary); color: white; border-radius: 20px 20px 0 0; padding: 1.5rem 2rem;">
+                <div class="card-header" style="background: var(--gradient-primary); color: white; border-radius: 20px 20px 0 0; padding: 1.5rem 2rem; box-shadow: 0 4px 20px rgba(255, 107, 53, 0.3);">
                     <div class="d-flex align-items-center justify-content-between">
                         <div class="d-flex align-items-center">
-                            <div class="position-relative me-3">
-                                <div class="position-absolute top-50 start-50 translate-middle" 
-                                     style="width: 50px; height: 50px; background: rgba(255, 255, 255, 0.2); border-radius: 50%;"></div>
-                                <i class="fas fa-brain position-relative" 
-                                   style="font-size: 1.75rem; color: white; z-index: 1;"></i>
+                            <div class="robot-logo me-3" style="width: 42px; height: 42px;">
+                                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="25" y="30" width="50" height="45" rx="8" fill="rgba(255, 255, 255, 0.15)" stroke="#FFFFFF" stroke-width="2"/>
+                                    <line x1="50" y1="30" x2="50" y2="18" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+                                    <circle cx="50" cy="15" r="4" fill="#FFFFFF">
+                                        <animate attributeName="opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite"/>
+                                    </circle>
+                                    <circle cx="38" cy="45" r="5" fill="#FFFFFF"/>
+                                    <circle cx="62" cy="45" r="5" fill="#FFFFFF"/>
+                                    <rect x="35" y="60" width="30" height="8" rx="4" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+                                    <line x1="40" y1="64" x2="45" y2="64" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                                    <line x1="50" y1="64" x2="55" y2="64" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                                    <rect x="18" y="42" width="7" height="12" rx="2" fill="rgba(255, 255, 255, 0.15)" stroke="#FFFFFF" stroke-width="1.5"/>
+                                    <rect x="75" y="42" width="7" height="12" rx="2" fill="rgba(255, 255, 255, 0.15)" stroke="#FFFFFF" stroke-width="1.5"/>
+                                    <rect x="46" y="75" width="8" height="8" rx="2" fill="#FFFFFF"/>
+                                </svg>
                             </div>
                             <div>
                                 <h4 class="mb-1" style="font-weight: 600;">FloPro QBChat</h4>
@@ -26,17 +37,35 @@
                         </div>
                         <div class="d-flex align-items-center">
                             <div class="status-indicator me-2" 
-                                 style="width: 12px; height: 12px; background: #22C55E; border-radius: 50%; animation: pulse 2s infinite;"></div>
+                                 style="width: 12px; height: 12px; background: #FFFFFF; border-radius: 50%; animation: pulse 2s infinite; box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);"></div>
                             <span style="font-size: 0.85rem; opacity: 0.9;">Online</span>
                         </div>
                     </div>
                 </div>
                 <div class="card-body chat-messages" id="chat-window" 
-                     style="flex: 1; overflow-y: auto; padding: 2rem; background: linear-gradient(145deg, var(--gray-50) 0%, var(--white) 100%);">
+                     style="flex: 1; overflow-y: auto; padding: 2rem; background: var(--black-light);">
                     <!-- Welcome message -->
                     <div class="message bot-message fade-in-up">
                         <div class="bot-avatar">
-                            <i class="fas fa-brain"></i>
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="width: 24px; height: 24px;">
+                                <rect x="25" y="30" width="50" height="45" rx="8" fill="url(#chatRobotGradient)" stroke="#FF6B35" stroke-width="2"/>
+                                <line x1="50" y1="30" x2="50" y2="18" stroke="#FF6B35" stroke-width="2.5" stroke-linecap="round"/>
+                                <circle cx="50" cy="15" r="4" fill="#FF6B35"/>
+                                <circle cx="38" cy="45" r="5" fill="#FF6B35"/>
+                                <circle cx="62" cy="45" r="5" fill="#FF6B35"/>
+                                <rect x="35" y="60" width="30" height="8" rx="4" fill="none" stroke="#FF6B35" stroke-width="2"/>
+                                <line x1="40" y1="64" x2="45" y2="64" stroke="#FF6B35" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="50" y1="64" x2="55" y2="64" stroke="#FF6B35" stroke-width="2" stroke-linecap="round"/>
+                                <rect x="18" y="42" width="7" height="12" rx="2" fill="#1A1A1A" stroke="#FF6B35" stroke-width="1.5"/>
+                                <rect x="75" y="42" width="7" height="12" rx="2" fill="#1A1A1A" stroke="#FF6B35" stroke-width="1.5"/>
+                                <rect x="46" y="75" width="8" height="8" rx="2" fill="#FF6B35"/>
+                                <defs>
+                                    <linearGradient id="chatRobotGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#2A2A2A;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#1A1A1A;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
                         </div>
                         <div class="message-content">
                             <div class="message-header">
@@ -60,20 +89,20 @@
                 </div>
                 
                 <div class="card-footer chat-input-area" 
-                     style="background: var(--white); border-top: 1px solid var(--gray-200); padding: 1.5rem 2rem; border-radius: 0 0 20px 20px;">
+                     style="background: rgba(10, 10, 10, 0.95); border-top: 2px solid rgba(255, 107, 53, 0.3); padding: 1.5rem 2rem; border-radius: 0 0 20px 20px;">
                     <div class="input-group" style="position: relative;">
                         <input type="text" class="form-control chat-input" id="chat-input" 
                                placeholder="Ask me anything about your QuickBooks data..." 
-                               style="border: 2px solid var(--gray-200); border-radius: 25px; padding: 1rem 1.5rem 1rem 1.5rem; font-size: 1rem; background: var(--gray-50);"
+                               style="border: 2px solid rgba(255, 107, 53, 0.3); border-radius: 25px; padding: 1rem 1.5rem 1rem 1.5rem; font-size: 1rem; background: var(--black-lighter); color: var(--white);"
                                autofocus>
                         <button class="btn btn-qb-primary send-button" id="send-button" 
-                                style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border-radius: 50%; width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; z-index: 10;">
+                                style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border-radius: 50%; width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; z-index: 10; box-shadow: 0 0 20px rgba(255, 107, 53, 0.4);">
                             <i class="fas fa-paper-plane"></i>
                         </button>
                     </div>
                     <div class="input-footer mt-2 text-center">
                         <small style="color: var(--gray-500);">
-                            <i class="fas fa-shield-alt me-1"></i>
+                            <i class="fas fa-shield-alt me-1" style="color: var(--primary-orange);"></i>
                             Your data is secure and encrypted
                         </small>
                     </div>
@@ -116,21 +145,24 @@
     .bot-avatar {
         background: var(--gradient-primary);
         color: white;
+        box-shadow: 0 0 15px rgba(255, 107, 53, 0.3);
     }
 
     .user-avatar {
-        background: var(--gray-600);
-        color: white;
+        background: rgba(255, 107, 53, 0.2);
+        color: var(--primary-orange);
+        border: 2px solid rgba(255, 107, 53, 0.3);
     }
 
     .message-content {
         flex: 1;
-        background: var(--white);
+        background: rgba(26, 26, 26, 0.8);
         border-radius: 18px;
         padding: 1rem 1.25rem;
-        box-shadow: var(--shadow-sm);
-        border: 1px solid var(--gray-100);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(255, 107, 53, 0.2);
         position: relative;
+        color: var(--gray-300);
     }
 
     .bot-message {
@@ -146,7 +178,7 @@
         height: 0;
         border-style: solid;
         border-width: 8px 8px 8px 0;
-        border-color: transparent var(--white) transparent transparent;
+        border-color: transparent rgba(26, 26, 26, 0.8) transparent transparent;
     }
 
     .user-message {
@@ -157,7 +189,8 @@
     .user-message .message-content {
         background: var(--gradient-primary);
         color: white;
-        border-color: var(--primary-green-light);
+        border-color: var(--primary-orange-light);
+        box-shadow: 0 4px 20px rgba(255, 107, 53, 0.3);
     }
 
     .user-message .message-content::before {
@@ -169,7 +202,7 @@
         height: 0;
         border-style: solid;
         border-width: 8px 0 8px 8px;
-        border-color: transparent transparent transparent var(--primary-green);
+        border-color: transparent transparent transparent var(--primary-orange);
     }
 
     .message-header {
@@ -210,20 +243,21 @@
     }
 
     .suggestion-pill {
-        background: rgba(16, 185, 129, 0.1);
-        color: var(--primary-green-dark);
+        background: rgba(255, 107, 53, 0.15);
+        color: var(--primary-orange);
         padding: 0.4rem 0.8rem;
         border-radius: 15px;
         font-size: 0.85rem;
         cursor: pointer;
         transition: all 0.3s ease;
-        border: 1px solid rgba(16, 185, 129, 0.2);
+        border: 1px solid rgba(255, 107, 53, 0.3);
     }
 
     .suggestion-pill:hover {
-        background: var(--primary-green);
+        background: var(--primary-orange);
         color: white;
         transform: translateY(-1px);
+        box-shadow: 0 0 15px rgba(255, 107, 53, 0.4);
     }
 
     .chat-input {
@@ -231,9 +265,13 @@
     }
 
     .chat-input:focus {
-        border-color: var(--primary-green) !important;
-        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1) !important;
-        background: var(--white) !important;
+        border-color: var(--primary-orange) !important;
+        box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.2) !important;
+        background: var(--black) !important;
+    }
+    
+    .chat-input::placeholder {
+        color: var(--gray-500);
     }
 
     .send-button:disabled {
@@ -250,18 +288,19 @@
         align-items: center;
         gap: 0.5rem;
         padding: 1rem 1.25rem;
-        background: var(--white);
+        background: rgba(26, 26, 26, 0.8);
         border-radius: 18px;
-        box-shadow: var(--shadow-sm);
-        border: 1px solid var(--gray-100);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(255, 107, 53, 0.2);
     }
 
     .typing-indicator span {
         height: 8px;
         width: 8px;
-        background: var(--primary-green);
+        background: var(--primary-orange);
         border-radius: 50%;
         animation: bounce 1.4s infinite ease-in-out both;
+        box-shadow: 0 0 8px rgba(255, 107, 53, 0.4);
     }
 
     .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
@@ -290,17 +329,18 @@
     }
 
     .chat-messages::-webkit-scrollbar-track {
-        background: var(--gray-100);
+        background: rgba(255, 107, 53, 0.1);
         border-radius: 3px;
     }
 
     .chat-messages::-webkit-scrollbar-thumb {
-        background: var(--primary-green);
+        background: var(--primary-orange);
         border-radius: 3px;
+        box-shadow: 0 0 8px rgba(255, 107, 53, 0.3);
     }
 
     .chat-messages::-webkit-scrollbar-thumb:hover {
-        background: var(--primary-green-dark);
+        background: var(--primary-orange-dark);
     }
 
     /* Mobile responsiveness */
@@ -341,7 +381,29 @@
             // Add avatar
             const avatar = document.createElement('div');
             avatar.classList.add(`${sender}-avatar`);
-            avatar.innerHTML = sender === 'bot' ? '<i class="fas fa-brain"></i>' : '<i class="fas fa-user"></i>';
+            if (sender === 'bot') {
+                avatar.innerHTML = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="width: 24px; height: 24px;">
+                    <rect x="25" y="30" width="50" height="45" rx="8" fill="url(#chatRobotGradient${Date.now()})" stroke="#FFFFFF" stroke-width="2"/>
+                    <line x1="50" y1="30" x2="50" y2="18" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="50" cy="15" r="4" fill="#FFFFFF"/>
+                    <circle cx="38" cy="45" r="5" fill="#FFFFFF"/>
+                    <circle cx="62" cy="45" r="5" fill="#FFFFFF"/>
+                    <rect x="35" y="60" width="30" height="8" rx="4" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+                    <line x1="40" y1="64" x2="45" y2="64" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="50" y1="64" x2="55" y2="64" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                    <rect x="18" y="42" width="7" height="12" rx="2" fill="rgba(255, 255, 255, 0.15)" stroke="#FFFFFF" stroke-width="1.5"/>
+                    <rect x="75" y="42" width="7" height="12" rx="2" fill="rgba(255, 255, 255, 0.15)" stroke="#FFFFFF" stroke-width="1.5"/>
+                    <rect x="46" y="75" width="8" height="8" rx="2" fill="#FFFFFF"/>
+                    <defs>
+                        <linearGradient id="chatRobotGradient${Date.now()}" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:#E85A2A;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#FF6B35;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                </svg>`;
+            } else {
+                avatar.innerHTML = '<i class="fas fa-user"></i>';
+            }
 
             // Create message content
             const messageContent = document.createElement('div');
@@ -385,7 +447,25 @@
             
             const avatar = document.createElement('div');
             avatar.classList.add('bot-avatar');
-            avatar.innerHTML = '<i class="fas fa-brain"></i>';
+            avatar.innerHTML = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="width: 24px; height: 24px;">
+                <rect x="25" y="30" width="50" height="45" rx="8" fill="url(#typingRobotGradient)" stroke="#FFFFFF" stroke-width="2"/>
+                <line x1="50" y1="30" x2="50" y2="18" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="50" cy="15" r="4" fill="#FFFFFF"/>
+                <circle cx="38" cy="45" r="5" fill="#FFFFFF"/>
+                <circle cx="62" cy="45" r="5" fill="#FFFFFF"/>
+                <rect x="35" y="60" width="30" height="8" rx="4" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+                <line x1="40" y1="64" x2="45" y2="64" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                <line x1="50" y1="64" x2="55" y2="64" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                <rect x="18" y="42" width="7" height="12" rx="2" fill="rgba(255, 255, 255, 0.15)" stroke="#FFFFFF" stroke-width="1.5"/>
+                <rect x="75" y="42" width="7" height="12" rx="2" fill="rgba(255, 255, 255, 0.15)" stroke="#FFFFFF" stroke-width="1.5"/>
+                <rect x="46" y="75" width="8" height="8" rx="2" fill="#FFFFFF"/>
+                <defs>
+                    <linearGradient id="typingRobotGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" style="stop-color:#E85A2A;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#FF6B35;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+            </svg>`;
             
             const indicator = document.createElement('div');
             indicator.classList.add('typing-indicator');
