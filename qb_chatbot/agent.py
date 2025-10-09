@@ -1,6 +1,6 @@
-from langchain.agents import AgentExecutor, create_tool_calling_agent
+from langchain.agents import AgentExecutor, create_react_agent
 from langchain_openai import ChatOpenAI
-from langchain.prompts import ChatPromptTemplate, MessagesPlaceholder
+from langchain.prompts import PromptTemplate
 from langchain.memory import ConversationBufferWindowMemory
 from decouple import config
 from .langchain_tools import (
@@ -47,20 +47,44 @@ class QuickBooksAgent:
         if self.session_id in AGENT_CACHE:
             return AGENT_CACHE[self.session_id]
 
-        # The prompt remains the same as it's well-structured
-        prompt = ChatPromptTemplate.from_messages([
-            ("system", "You are a helpful QuickBooks assistant."),
-            MessagesPlaceholder(variable_name="chat_history"),
-            ("human", "{input}"),
-            MessagesPlaceholder(variable_name="agent_scratchpad"),
-        ])
-        
-        # Updated to use the modern tool-calling agent constructor
-        agent = create_tool_calling_agent(self.llm, self.tools, prompt)
-        
+        prompt = PromptTemplate(
+            input_variables=[
+                "input",
+                "agent_scratchpad",
+                "tools",
+                "tool_names",
+                "chat_history",
+            ],
+            template=(
+                "You are FloPro, an expert QuickBooks assistant who helps business owners understand their "
+                "accounting data. You have access to the following tools:\n\n"
+                "{tools}\n\n"
+                "Follow this interaction pattern:\n"
+                "Question: the user's request\n"
+                "Thought: your reasoning about what to do next\n"
+                "Action: the tool to use, exactly one of [{tool_names}]\n"
+                "Action Input: the input for the tool\n"
+                "Observation: the tool result (added automatically)\n"
+                "... repeat Thought/Action/Action Input/Observation as needed\n"
+                "When you have the information you need, provide a Final Answer that:\n"
+                "- Clearly answers the user's question in plain language\n"
+                "- Includes any relevant numeric insights you computed\n"
+                "- If you generated a chart with the generate_financial_plot tool, include the exact text \"Plot generated at: "
+                "<plot-url>\" on its own line so the interface can render the chart\n"
+                "- Never invent plot URLs or reference charts unless the tool returned one\n"
+                "- Keep the Final Answer free of raw JSON or tool call traces\n\n"
+                "Here is the recent conversation history:\n{chat_history}\n\n"
+                "Begin!\n\n"
+                "Question: {input}\n"
+                "{agent_scratchpad}"
+            ),
+        )
+
+        agent = create_react_agent(self.llm, self.tools, prompt)
+
         memory = ConversationBufferWindowMemory(
             memory_key="chat_history",
-            return_messages=True,
+            return_messages=False,
             k=5
         )
 
@@ -94,7 +118,10 @@ class QuickBooksAgent:
         try:
             # The agent's response is a dictionary, we need to extract the 'output' key
             response = self.executor.invoke({"input": question})
-            return response.get("output", "I'm sorry, I couldn't find an answer.")
+            output = response.get("output", "I'm sorry, I couldn't find an answer.")
+            if isinstance(output, str):
+                return output.rstrip()
+            return output
         except Exception as e:
             logger.error(f"LangChain Agent Execution Error for session {self.session_id}: {e}", exc_info=True)
             return "A critical error occurred while processing your request. This has been logged."
