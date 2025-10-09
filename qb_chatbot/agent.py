@@ -8,6 +8,7 @@ from .langchain_tools import (
     ListAccountsTool,
     GetRecentTransactionsTool,
     SearchCustomersTool,
+    QuickBooksPlottingTool,
 )
 from .qb_client import QuickBooksAPIClient
 import logging
@@ -39,6 +40,7 @@ class QuickBooksAgent:
             ListAccountsTool(qb_client=self.qb_client),
             GetRecentTransactionsTool(qb_client=self.qb_client),
             SearchCustomersTool(qb_client=self.qb_client),
+            QuickBooksPlottingTool(),
         ]
 
     def _get_or_create_executor(self):
