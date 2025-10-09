@@ -360,8 +360,58 @@
             messageText.classList.add('message-text');
             
             if (sender === 'bot') {
-                // Use Marked.js to render Markdown from the bot
-                messageText.innerHTML = marked.parse(content);
+                const plotMarker = 'Plot generated at:';
+
+                const renderMarkdown = (text) => {
+                    if (!text || !text.trim()) {
+                        return null;
+                    }
+                    const wrapper = document.createElement('div');
+                    wrapper.innerHTML = marked.parse(text.trim());
+                    return wrapper;
+                };
+
+                if (content.includes(plotMarker)) {
+                    messageText.innerHTML = '';
+
+                    const [beforeMarker, ...afterParts] = content.split(plotMarker);
+                    const afterMarker = afterParts.join(plotMarker);
+                    const urlRegex = /(https?:\/\/[^\s)]+|\/[^\s)]+)\.(png|jpg|jpeg|gif)/i;
+                    const urlMatch = afterMarker.match(urlRegex);
+                    const rawUrl = urlMatch ? urlMatch[0] : null;
+                    const cleanedUrl = rawUrl ? rawUrl.replace(/[)\],.]+$/, '') : null;
+
+                    const beforeContent = renderMarkdown(beforeMarker);
+                    if (beforeContent) {
+                        messageText.appendChild(beforeContent);
+                    }
+
+                    if (cleanedUrl) {
+                        const image = document.createElement('img');
+                        image.src = cleanedUrl;
+                        image.alt = 'Generated plot';
+                        image.style.maxWidth = '100%';
+                        image.style.borderRadius = '12px';
+                        image.style.marginTop = '0.75rem';
+                        image.loading = 'lazy';
+                        messageText.appendChild(image);
+                    }
+
+                    const afterText = urlMatch ? afterMarker.replace(urlMatch[0], '').trim() : afterMarker.trim();
+                    const afterContent = renderMarkdown(afterText);
+                    if (afterContent) {
+                        if (messageText.children.length) {
+                            afterContent.style.marginTop = '0.75rem';
+                        }
+                        messageText.appendChild(afterContent);
+                    }
+
+                    if (!messageText.children.length) {
+                        messageText.innerHTML = marked.parse(content);
+                    }
+                } else {
+                    messageText.innerHTML = marked.parse(content);
+                }
             } else {
                 // For user messages, just set the text content
                 const p = document.createElement('p');
